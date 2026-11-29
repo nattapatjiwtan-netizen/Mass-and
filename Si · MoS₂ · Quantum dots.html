@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Si · MoS₂ · Quantum dots</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&family=Noto+Sans+Thai:wght@500;800&display=swap" rel="stylesheet">
+<style>
+@property --h{syntax:'<number>';inherits:true;initial-value:220}
+:root{color-scheme:light;--navy:#0a2f5c;--bg:#063361;--mut:#5d7391;--line:#c9d6ea;--acc:#ffc21a;--h:220;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--navy);font:500 clamp(1rem,1.5vw,1.2rem)/1.6 "Prompt","Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+#mol{position:fixed;inset:0;z-index:0;pointer-events:none}
+#mol line{stroke:#ffffff55;stroke-width:5}
+.sp{position:absolute;width:var(--z);aspect-ratio:1;border-radius:50%;translate:-50% 0;background:radial-gradient(circle at 35% 30%,#fff,#8fd8f2 35%,#2f8fc0 85%);box-shadow:0 6px 18px #0006;animation:fl 6s ease-in-out infinite var(--d)}
+@keyframes fl{50%{transform:translateY(14px)}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;gap:1.4rem;align-items:center;padding:.8rem 4vw;font-size:.85rem;background:#063361dd;backdrop-filter:blur(8px);color:#fff}
+nav b{font-weight:700;margin-right:auto}nav a{color:#bcd6f6;text-decoration:none}nav a:hover{color:#fff}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:11}
+section{min-height:100svh;padding:9vh 3vw 3vh;display:grid;align-content:center;scroll-snap-align:start;position:relative;z-index:1}
+.panel{background:#fff;border-radius:28px;padding:clamp(1.2rem,3vw,2.6rem);box-shadow:0 10px 40px #0006}
+.pill{position:relative;display:inline-block;background:#fff;border:5px solid var(--navy);border-radius:26px;padding:.2rem 1.6rem;margin:0 0 1.6rem;font-weight:800;font-size:clamp(1.3rem,3.4vw,2.6rem);line-height:1.4}
+.sub{color:var(--mut);margin:0 0 .2rem}
+.big{font-weight:800;font-size:clamp(4.5rem,15vw,11rem);line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transform-origin:left center}
+.big small{font-size:.26em;letter-spacing:0;color:var(--mut);margin-left:.15em}
+.cols{display:grid;grid-template-columns:1fr 1.1fr;gap:4vw;align-items:center}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.tag{display:inline-block;border:2px solid var(--navy);border-radius:99px;padding:.15rem 1rem;margin:.8rem .5rem 0 0}
+.tag.on{background:var(--acc);border-color:var(--acc)}
+.stage{display:grid;justify-items:center;gap:.8rem}
+.hint{color:var(--mut);font-size:.9rem;margin:0}
+.mwrap{position:relative;width:min(78vw,26rem)}
+.model{position:relative;width:100%;aspect-ratio:1;cursor:pointer;border:6px solid var(--navy);border-radius:50%;overflow:hidden;background:#fff;-webkit-tap-highlight-color:transparent}
+.model>*{position:absolute;inset:0;width:100%;height:100%}
+.bub{position:absolute;right:-5%;bottom:-4%;width:36%;aspect-ratio:1;border:6px solid var(--navy);border-radius:50%;background:#fff;overflow:hidden;cursor:pointer;padding:0}
+.bub svg{width:100%;height:100%}
+button{font:inherit;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:99px;padding:.3rem 1.1rem;cursor:pointer}
+button:hover{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;text-align:center;margin-top:.5rem}
+.cir{width:min(24vw,12rem);aspect-ratio:1;border-radius:50%;border:5px solid var(--navy);margin:0 auto .6rem;overflow:hidden}
+.trio b{display:block;font-weight:800}.trio span{color:var(--mut);font-size:.85em}
+/* silicon */
+.wafer{border-radius:50%;background:conic-gradient(from 20deg,#ff7ab8,#ffd36e,#7affb0,#6ec8ff,#b08cff,#ff7ab8);overflow:hidden;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.model .wafer{border-radius:0}
+.wafer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0008 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#0008 0 2px,transparent 2px 28px)}
+.wafer::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff7 45%,transparent 60%);animation:sheen 5s linear infinite}
+@keyframes sheen{from{translate:-60% 0}to{translate:60% 0}}
+#lat{opacity:0;transition:opacity .9s .15s;scale:1.1}
+.in .wafer{transform:scale(3.2);opacity:0}.in #lat{opacity:1}
+/* mos2 */
+#stack{--g:56;overflow:visible}
+#stack.x{--g:56}
+#stack:not(.x){--g:13}
+.L{transform:translateY(calc(var(--k)*var(--g)*-1px));transition:transform 1.1s cubic-bezier(.2,.8,.2,1),rotate 1s;transform-origin:50px 330px}
+#stack.bend .L{rotate:calc(var(--k)*-5deg)}
+.pl{fill:url(#pg);stroke:#0a2f5c88;stroke-width:1.5;transition:fill-opacity .8s}
+.x .pl{fill-opacity:.35}
+.th{fill:#8aa9d6}
+.at{opacity:0;transition:opacity .8s .2s}.x .at,.in .at{opacity:1}
+/* qd */
+.mq{background:#07142e}
+#qs{filter:drop-shadow(0 0 40px hsl(var(--h) 95% 55%/.55))}
+#qb{fill:hsl(var(--h) 95% 56%);fill-opacity:.95;transition:fill-opacity .8s}
+.x #qb{fill-opacity:.22}
+#qatoms circle{fill:hsl(var(--h) 100% 85%)}
+#eg{transform-origin:150px 150px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#qpath{stroke:hsl(var(--h) 95% 70%)}
+.vials{display:flex;gap:.9rem}
+.vials button{width:46px;height:84px;padding:0;border:3px solid var(--navy);border-radius:9px 9px 14px 14px;position:relative;overflow:hidden;background:#fff}
+.vials button i{position:absolute;left:0;right:0;bottom:0;top:22%}
+.vials button.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.vials small{position:absolute;top:2px;left:0;right:0;font-size:.65rem;z-index:1}
+.vials button:hover{background:#fff}
+/* end */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr)}
+.cmp>div{border-left:3px solid var(--line);padding-left:2vw}
+.cmp .big{font-size:clamp(3.5rem,11vw,9rem)}
+.cmp h3{margin:0;font-weight:800}
+@media(max-width:700px){.cmp{grid-template-columns:1fr;gap:1.5rem}.cmp>div{border:0;border-top:3px solid var(--line);padding:1rem 0 0}}
+@media(prefers-reduced-motion:reduce){.sp,.wafer::after,#eg{animation:none}html{scroll-behavior:auto}}
+.steps{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.steps button{padding:.15rem .9rem;font-size:.9rem}.steps button.on{background:var(--navy);color:#fff}
+.L{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),rotate 1s,translate .8s ease-in,opacity .7s}
+.L.gone{opacity:0;translate:0 -150px;rotate:-6deg}
+#stack{transition:opacity .5s}
+[data-step="1"] #stack,[data-step="2"] #stack{opacity:0}
+#side{background:#fff;opacity:0;transition:opacity .6s;pointer-events:none}
+[data-step="1"] #side,[data-step="2"] #side{opacity:1}
+#side .bd line{stroke:#0a2f5c;stroke-width:5;stroke-linecap:round}
+#side .vw,#side .dpg,#side .t1,#side .t2{opacity:0;transition:opacity .6s}
+#side .t1,#side .t2{font-weight:800;font-size:17px;fill:#0a2f5c;text-anchor:middle}
+#lA,#lB{transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+[data-step="1"] .t1,[data-step="2"] .t2,[data-step="2"] .vw,[data-step="2"] .dpg{opacity:1}
+[data-step="2"] .bd line{stroke:#9db3d1}
+#side.slide #lB{transform:translateX(64px)}
+#side.pulse .bd line{animation:pulse .6s}
+@keyframes pulse{50%{stroke:#ff6b3d;stroke-width:10}}
+.vw{fill:none;stroke:#e6a700;stroke-width:3;stroke-dasharray:6 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.f1{animation:fk .9s infinite}.f2{animation:fk .9s infinite .45s}
+@keyframes fk{50%{opacity:.15}}
+.model>.tape{inset:auto;left:8%;width:84%;height:46px;top:40%;border-radius:4px;background:#ffe08a99;border:2px solid #e6a700;opacity:0;pointer-events:none}
+.tape.go{animation:tape .75s ease-in}
+@keyframes tape{0%{transform:translateY(60px);opacity:0}25%{opacity:1}100%{transform:translateY(-150px) rotate(-5deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vw,.f1,.f2,.card svg,.blink{animation:none}}
+.card{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:1rem;background:#042042aa;opacity:0;pointer-events:none;transition:opacity .3s}
+.card.on{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:min(94vw,26rem);max-height:92svh;overflow:auto;background:#fff;border-radius:22px;border:5px solid var(--navy);padding:1.1rem;box-shadow:0 20px 60px #000a;scale:.85;transition:scale .4s cubic-bezier(.2,.9,.3,1.3)}
+.card.on .sheet{scale:1}
+.sheet .x{position:absolute;top:.3rem;right:.4rem;border:0;background:none;font-size:1.6rem;line-height:1;padding:0 .4rem}
+.row1{display:flex;gap:1rem;align-items:flex-start;padding-right:1.4rem}
+.ph{margin:0;width:6.2rem;flex:none}
+.ph img,.ph #vsil{width:6.2rem;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--navy);border-radius:6px;display:block;filter:sepia(.3) contrast(1.05)}
+.ph img[hidden]{display:none}
+.pick{display:inline-block;margin-top:.3rem;font-size:.72rem;text-decoration:underline;cursor:pointer;color:var(--mut)}
+.sheet h4{margin:0 0 .3rem;font-weight:800;line-height:1.25}
+.sheet h5{margin:.9rem 0 .2rem;font-weight:800}
+.sheet p{margin:.15rem 0;color:var(--mut);font-size:.88rem}
+.sheet ol{margin:.3rem 0 0;padding-left:1.2rem;font-size:.9rem}
+.sheet .why{color:var(--navy);font-weight:700;margin-top:.6rem}
+#vdw{width:100%}
+.cl{fill:#4fc3e855;stroke:#4fc3e8;stroke-width:2;animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%,45%{translate:9px 0}55%,95%{translate:-9px 0}100%{translate:9px 0}}
+.ph1{animation:p1 1.8s infinite}.ph2{animation:p2 1.8s infinite}
+@keyframes p1{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes p2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.ar{stroke:#e6a700;stroke-width:3;fill:none;animation:fk .9s infinite}
+@media(prefers-reduced-motion:reduce){.cl,.ph1,.ar{animation:none}}
+#side #lz{opacity:0;transform-box:fill-box;transform-origin:center}
+[data-step="1"] #lz{opacity:1;animation:zin .9s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zin{from{opacity:0;transform:scale(.3);filter:blur(8px)}}
+[data-step="1"] #lA,[data-step="1"] #lB{opacity:0}
+.za{animation:zb 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.17s)}
+@keyframes zb{50%{transform:translateY(-5px)}}
+#side.hot .za{animation-duration:.28s}
+#side #lz .bd line{stroke-width:9}
+[data-step="1"] #side{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .6s,transform .2s}
+#rip{opacity:0;transform-box:fill-box;transform-origin:center}
+#rip.go{animation:rp .9s ease-out}
+@keyframes rp{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(9)}}
+@media(prefers-reduced-motion:reduce){.za,#rip.go{animation:none}}
+[data-step="1"] #side #lz{opacity:1;animation:zin .9s cubic-bezier(.2,.9,.3,1.2)}
+[data-step="1"] #side .t1,[data-step="2"] #side .t2,[data-step="2"] #side .vw,[data-step="2"] #side .dpg{opacity:1}
+#side .t3{opacity:0;transition:opacity .6s;font-weight:800;font-size:14px;fill:#d6453d;text-anchor:middle}
+#side.far #lB{transform:translateY(40px)}
+[data-step="2"] #side.far .vw{opacity:.2;stroke-width:1.5}
+[data-step="2"] #side.far .dpg{opacity:.2}
+[data-step="2"] #side.far .t2{opacity:0}
+[data-step="2"] #side.far .t3{opacity:1}
+.cap{margin:.2rem 0 0;font-weight:700;color:var(--navy);text-align:center;min-height:1.6em;max-width:26rem}
+button.tag{cursor:pointer;font:inherit;color:var(--navy);background:#fff}
+button.tag.on{background:var(--acc)}
+.bgk::after{content:" ⓘ";color:var(--mut)}
+.info{margin-top:1.2rem;max-width:30rem}.info h5{margin:.7rem 0 .1rem;font-weight:800}.info p{margin:0;color:var(--mut);font-size:.92rem}
+.seg{display:flex;gap:.5rem;margin:.6rem 0}.seg button{padding:.15rem 1rem}.seg button.on{background:var(--navy);color:#fff}
+#bgs{width:100%;background:#f6f9fe;border-radius:12px}
+#bgs .ax{stroke:#0a2f5c;stroke-width:2}
+#bgs text{font:700 11px Prompt,sans-serif;fill:#0a2f5c}
+#bgs .bc{fill:none;stroke:#0a2f5c;stroke-width:4;stroke-linecap:round}
+#ph path{fill:none;stroke:#e6a700;stroke-width:4;stroke-linecap:round}
+#pn path{fill:none;stroke:#d6453d;stroke-width:3}
+#ph,#pn{opacity:0}
+.bgst{min-height:1.6em;font-weight:800;color:var(--navy)!important;margin:.4rem 0 0}
+.bgl{font-size:.8rem!important}
+button.term{font:inherit;color:var(--navy);background:#e8f0fb;border:0;border-bottom:2px dotted var(--navy);border-radius:4px;padding:0 .25rem;cursor:pointer}
+button.term:hover{background:var(--acc);color:var(--navy)}
+.info h5 button.term{font-weight:800}
+#tsv{width:100%;background:#f6f9fe;border-radius:12px;margin:.4rem 0}
+#tsv text{font-family:Prompt,"Noto Sans Thai",sans-serif;font-weight:700}
+#ttx{margin:.3rem 0 0;color:var(--mut);font-size:.92rem}
+html,body{height:100%;overflow:hidden}
+section{position:fixed;inset:0;min-height:0;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(7%);transition:opacity .5s,transform .5s,visibility 0s .5s;padding:4vh 3vw 11vh;align-content:center;z-index:1}
+section.prev{transform:translateX(-7%)}
+section.cur{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .5s,transform .5s,visibility 0s}
+.pg{position:fixed;left:0;right:0;bottom:calc(1.2vh + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:.7rem;align-items:center;justify-content:center}
+.pg i{width:10px;height:10px;border-radius:50%;background:#ffffff66;cursor:pointer;transition:width .3s}
+.pg i.on{background:var(--acc);width:26px;border-radius:6px}
+.pb{border:0;background:#ffffff22;color:#fff;font-size:1.6rem;line-height:1;width:2.4rem;height:2.4rem;border-radius:50%;padding:0}
+.pb:hover{background:var(--acc);color:var(--navy)}
+@media(prefers-reduced-motion:reduce){section,section.cur{transition:none}}
+</style>
+</head>
+<body>
+<div id="mol"></div><section id="si"><div class="panel">
+  <div class="pill">Silicon (Si): เซมิคอนดักเตอร์แบบดั้งเดิม</div>
+  <div class="cols">
+    <div class="stage">
+      <div class="mwrap"><div class="model" id="m-si" role="button" tabindex="0" aria-label="แตะเพื่อดูด้านใน"><div class="wafer"></div><canvas id="lat"></canvas></div></div>
+      <p class="hint" data-h="แตะเพื่อดูด้านใน|แตะเพื่อกลับ">แตะเพื่อดูด้านใน</p>
+    </div>
+    <div><div class="big"><span data-to="1.1" data-d="1">0</span><small>eV</small></div><span class="tag on">3D</span><button class="tag bgk" data-bg="ind">Indirect</button><span class="tag">Diamond cubic</span><div class="info"><h5>โครงสร้าง</h5><p>ผลึกแบบ <button class="term" data-t="diamond">diamond cubic</button> อะตอม Si แต่ละตัวสร้าง<button class="term" data-t="covalent">พันธะโควาเลนต์</button>กับอะตอมข้างเคียง 4 อะตอม ผลิตเป็น<button class="term" data-t="wafer">เวเฟอร์</button>ผลึกเดี่ยว</p>
+<h5><button class="term" data-t="bandgap">Band gap</button></h5><p>ประมาณ 1.1 <button class="term" data-t="ev">eV</button> เป็นแบบ <button class="term" data-t="indirect">indirect band gap</button> ค่าคงที่ ไม่เปลี่ยนตามขนาดชิ้นงาน จึงปล่อยแสงได้ไม่ดี</p>
+<h5>การใช้งาน</h5><p>ทรานซิสเตอร์ <button class="term" data-t="cmos">CMOS</button> · หน่วยความจำ · เซลล์แสงอาทิตย์</p></div></div>
+  </div>
+</div></section>
+
+<section id="mos2"><div class="panel">
+  <div class="pill">MoS₂: เซมิคอนดักเตอร์ 2 มิติ</div>
+  <div class="cols">
+    <div class="stage">
+      <div class="mwrap"><div class="model" id="m-mos" role="button" tabindex="0" aria-label="แตะเพื่อดูด้านใน"><svg id="stack" viewBox="0 -20 360 440"></svg><svg id="side" viewBox="0 0 360 330"></svg><div class="tape" id="tape"></div></div><div class="card" id="vcard" role="dialog" aria-label="แรง van der Waals"><div class="sheet"><button class="x" aria-label="ปิด">×</button>
+<div class="row1"><figure class="ph"><img id="vph" alt="Johannes Diderik van der Waals" hidden><svg id="vsil" viewBox="0 0 80 100"><rect width="80" height="100" fill="#eef2f8"/><circle cx="40" cy="38" r="17" fill="#b4c1d6"/><path d="M8 100Q10 66 40 62Q70 66 72 100Z" fill="#b4c1d6"/></svg><label class="pick"><span id="vpt">เลือกรูปผู้ค้นพบ</span><input id="vfile" type="file" accept="image/*" hidden></label></figure>
+<div><h4>Johannes Diderik<br>van der Waals</h4><p>นักฟิสิกส์ชาวดัตช์ · 1837–1923</p><p>โนเบลสาขาฟิสิกส์ ปี 1910 จากงานสมการสถานะของแก๊สและของเหลว</p></div></div>
+<h5>แรงนี้คืออะไร</h5>
+<svg id="vdw" viewBox="0 0 300 110" role="img" aria-label="ขั้วชั่วขณะของอะตอมเหนี่ยวนำอะตอมข้างเคียงให้ดึงดูดกัน"><ellipse class="cl" cx="90" cy="55" rx="34" ry="30"/><ellipse class="cl" cx="210" cy="55" rx="34" ry="30" style="animation-delay:.12s"/><circle cx="90" cy="55" r="5" fill="#0a2f5c"/><circle cx="210" cy="55" r="5" fill="#0a2f5c"/>
+<g class="ph1" font-size="15" font-weight="800"><text x="52" y="60" fill="#2f7fd1">+</text><text x="122" y="60" fill="#d6453d">−</text><text x="172" y="60" fill="#2f7fd1">+</text><text x="242" y="60" fill="#d6453d">−</text></g>
+<g class="ph2" font-size="15" font-weight="800"><text x="52" y="60" fill="#d6453d">−</text><text x="122" y="60" fill="#2f7fd1">+</text><text x="172" y="60" fill="#d6453d">−</text><text x="242" y="60" fill="#2f7fd1">+</text></g>
+<path class="ar" d="M134 55H146M142 50L148 55L142 60"/><path class="ar" d="M166 55H154M158 50L152 55L158 60"/><text x="150" y="102" font-size="12" font-weight="700" fill="#0a2f5c" text-anchor="middle">ดึงดูดกัน</text></svg>
+<ol><li>อิเล็กตรอนเคลื่อนที่ตลอดเวลา เกิดขั้ว + − ชั่วขณะ</li><li>ขั้วนั้นเหนี่ยวนำอะตอมข้างเคียงให้เกิดขั้วตาม</li><li>ขั้วตรงข้ามอยู่ใกล้กัน จึงดึงดูดกันอ่อน ๆ (ลดลงเร็วมากเมื่อห่างออก)</li></ol>
+<p class="why">ใน MoS₂ แรงนี้ยึดชั้นต่อชั้น จึงลอกออกได้ง่าย</p></div></div></div>
+      <p class="hint" data-h="แตะเพื่อดูด้านใน|แตะเพื่อกลับ">แตะเพื่อดูด้านใน</p>
+      <div class="steps" id="steps"><button data-s="0" class="on">ภาพรวม</button><button data-s="1">S–Mo–S</button><button data-s="2">van der Waals</button></div><button id="bend">โค้งงอ</button>
+    </div>
+    <div><div class="big"><span id="gv">1.2</span><small>eV</small></div><span class="tag on">2D</span><button class="tag bgk" id="gl">Bulk · Indirect</button><div class="info"><h5>โครงสร้าง</h5><p>ชั้น <button class="term" data-t="sandwich">S–Mo–S</button> ซ้อนกัน ยึดกันด้วยแรง <button class="term" data-t="vdw">van der Waals</button> แบบอ่อน จึงลอกเป็นแผ่นบางได้ คล้ายวิธี <button class="term" data-t="scotch">Scotch tape</button> ของกราฟีน</p>
+<h5><button class="term" data-t="bandgap">Band gap</button></h5><p><button class="term" data-t="bulk">Bulk</button> ≈ 1.2 eV เป็น <button class="term" data-t="indirect">indirect</button> · <button class="term" data-t="bulk">1 ชั้น (monolayer)</button> ≈ 1.8 eV เป็น <button class="term" data-t="direct">direct</button></p>
+<h5>การใช้งาน</h5><p>ทรานซิสเตอร์ขนาดจิ๋ว · Flexible electronics · Photodetector · Sensor · Solar cell</p></div></div>
+  </div>
+</div></section>
+
+<section id="qd"><div class="panel">
+  <div class="pill">Quantum Dots (QDs): ออปโตอิเล็กทรอนิกส์ระดับนาโน</div>
+  <div class="cols">
+    <div class="stage">
+      <div class="mwrap"><div class="model mq" id="m-qd" role="button" tabindex="0" aria-label="แตะเพื่อดูด้านใน">
+        <svg id="qs" viewBox="0 0 300 300">
+          <defs><clipPath id="cc"><circle id="ccr" cx="150" cy="150" r="60"/></clipPath></defs>
+          <circle id="qb" cx="150" cy="150" r="60"/>
+          <g id="qatoms" class="at" clip-path="url(#cc)"></g>
+          <g id="eg" class="at"><circle id="eo" cx="150" cy="150" r="40" fill="none" stroke="#fff4" stroke-dasharray="3 6"/><circle id="ee" cx="150" cy="110" r="7" fill="#fff"/></g>
+          
+        </svg></div></div>
+      <p class="hint" data-h="แตะเพื่อดูด้านใน|แตะเพื่อกลับ">แตะเพื่อดูด้านใน</p>
+    </div>
+    <div><div class="big"><span id="wl">450</span><small>nm</small></div><span class="tag on">0D</span><span class="tag" id="sz">2 nm</span><button class="tag bgk" data-bg="dir">Direct</button>
+      <div class="vials" id="vials" style="margin-top:1rem"></div>
+      <div class="info"><h5>โครงสร้าง</h5><p>ผลึกเซมิคอนดักเตอร์ขนาดเล็กมาก เช่น CdSe, InP, PbS มักอยู่ในรูป<button class="term" data-t="colloid">สารละลายคอลลอยด์</button></p>
+      <h5>หลักการสำคัญ: <button class="term" data-t="confine">Quantum confinement effect</button></h5><p>เมื่อขนาดอนุภาคเล็กลงจนใกล้เคียงขนาดของ <button class="term" data-t="exciton">exciton</button> อิเล็กตรอนถูกกักในทุกทิศทาง ระดับพลังงานกลายเป็น<button class="term" data-t="confine">ระดับไม่ต่อเนื่อง</button> และ <button class="term" data-t="bandgap">band gap</button> กว้างขึ้นเมื่อขนาดเล็กลง</p><h5>การใช้งาน</h5><p>LED · Laser · Solar cell · Sensor · Bio-imaging · <button class="term" data-t="direct">Direct band gap</button> จึงเปล่งแสงได้ดี</p></div></div>
+  </div>
+</div></section>
+
+<div class="card" id="bgcard" role="dialog" aria-label="Direct และ Indirect band gap"><div class="sheet"><button class="x" aria-label="ปิด">×</button>
+<h4 id="bgt">Direct band gap</h4>
+<div class="seg"><button data-m="dir">Direct</button><button data-m="ind">Indirect</button></div>
+<svg id="bgs" viewBox="0 0 320 240" role="img" aria-label="แผนภาพพลังงานกับโมเมนตัม k">
+<line class="ax" x1="40" y1="225" x2="40" y2="8"/><line class="ax" x1="40" y1="225" x2="308" y2="225"/>
+<text x="26" y="20">E</text><text x="300" y="215">k</text>
+<text x="46" y="42">Conduction</text><text x="46" y="196">Valence</text>
+<path class="bc" id="cb" d="M70 5 Q160 115 250 5"/><path class="bc" d="M70 205 Q160 75 250 205"/>
+<g id="pn"><path d="M212 84 q-9 5 0 10 t0 10 t0 10 t0 10"/><text x="224" y="112" style="fill:#d6453d">phonon</text></g>
+<g id="ph"><path d="M165 140 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 M245 140 l-8 -6 M245 140 l-8 6"/></g>
+<circle id="ho" cx="160" cy="140" r="8" fill="#fff" stroke="#d6453d" stroke-width="3"/><circle id="el" cx="160" cy="60" r="8" fill="#2f7fd1"/></svg>
+<p class="bgst" id="bgst"></p>
+<p id="bgp"></p><p class="why" id="bgm"></p><p class="bgl">● อิเล็กตรอน · ○ โฮล</p></div></div>
+<div class="card" id="tcard" role="dialog" aria-label="คำอธิบายศัพท์"><div class="sheet"><button class="x" aria-label="ปิด">×</button><h4 id="ttl"></h4><svg id="tsv" viewBox="0 0 240 130"></svg><p id="ttx"></p></div></div>
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H=(e,x)=>{const t=e.closest('.stage').querySelector('.hint');const[a,b]=t.dataset.h.split('|');t.textContent=x?b:a};
+function tween(el,a,b,d=1){if(reduce){el.textContent=b.toFixed(d);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(a+(b-a)*e).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)}
+function toggle(el,cls,fn){const go=()=>{const on=el.classList.toggle(cls);H(el,on);fn&&fn(on)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+// progress + scroll effects
+addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')},{passive:true});
+const bigs=[...document.querySelectorAll('.big')];
+function fx(){const h=document.documentElement;if(reduce)return;
+ bigs.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.min(1,Math.abs(r.top+r.height/2-innerHeight/2)/innerHeight);b.style.transform=`scale(${(1.06-d*.22).toFixed(3)})`;b.style.opacity=(1-d*.5).toFixed(2)});
+ }
+
+// count up
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-to]').forEach(el=>tween(el,0,+el.dataset.to,+(el.dataset.d||0)));io.unobserve(e.target)}}),{threshold:.4});
+
+
+// ---- Si: wafer -> 3D diamond cubic lattice; tap an atom to see its 4 covalent bonds
+(function(){const cv=$('#lat'),c=cv.getContext('2d'),model=$('#m-si'),stage=model.closest('.stage'),hint=stage.querySelector('.hint');let W,Hh;
+ const cap=document.createElement('p');cap.className='cap';hint.before(cap);
+ const back=document.createElement('button');back.textContent='กลับไปเวเฟอร์';back.style.display='none';stage.appendChild(back);
+ function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0)}fit();addEventListener('resize',fit);
+ const A=new Map(),B=[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]];
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)B.forEach(b=>[0,.25].forEach(o=>{const p=[i+b[0]+o,j+b[1]+o,k+b[2]+o];A.set(p.join(),p.map(v=>v-.9))}));
+ const P=[...A.values()],L=[];P.forEach((a,i)=>P.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.45)L.push([i,j])}));
+ const N=P.map(()=>[]);L.forEach(([i,j])=>{N[i].push(j);N[j].push(i)});const ok=N.map(n=>n.length===4);
+ let ay=.6,ax=.5,dr=null,down=null,sel=-1,t0=0,ez=0,Q=[],lit=0,ls=0;
+ const setCap=()=>{cap.textContent=!model.classList.contains('in')?'':sel<0?'แตะอะตอมเพื่อดูพันธะ':`Si 1 อะตอม · พันธะโควาเลนต์ ${lit}/4`+(lit>=4?' · ใช้อิเล็กตรอนร่วมกัน':'')};
+ cv.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];down=[e.clientX,e.clientY,performance.now()]});
+ cv.addEventListener('pointermove',e=>{if(!dr)return;ay+=(e.clientX-dr[0])*.01;ax+=(e.clientY-dr[1])*.01;dr=[e.clientX,e.clientY]});
+ addEventListener('pointerup',e=>{if(down&&e.target===cv&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<8&&performance.now()-down[2]<500&&model.classList.contains('in'))pick(e);dr=null;down=null});
+ function pick(ev){const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let b=-1,bd=1e9;Q.forEach((q,i)=>{if(!ok[i])return;const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;b=i}});if(b>=0){sel=b;t0=performance.now();lit=0;setCap()}}
+ model.addEventListener('click',()=>{if(model.classList.contains('in'))return;model.classList.add('in');hint.textContent='แตะอะตอมเพื่อดูพันธะ · ลากเพื่อหมุน';back.style.display='';setCap()});
+ model.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();model.click()}});
+ back.onclick=()=>{model.classList.remove('in');sel=-1;lit=0;hint.textContent='แตะเพื่อดูด้านใน';back.style.display='none';setCap()};
+ (function draw(){const now=performance.now();ez+=((sel>=0?1:0)-ez)*.08;if(sel>=0)ls=sel;if(!dr&&!reduce)ay+=sel>=0?.002:.007;
+  const zf=1+.55*ez,S=Math.min(W,Hh)*.3*zf,ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+  Q=P.map(([x,y,z])=>{const x1=x*ca+z*sa,za=-x*sa+z*ca,y2=y*cx-za*sx,z2=y*sx+za*cx,f=3/(3-z2);return[W/2+x1*S*f,Hh/2+y2*S*f,z2,f]});
+  const ox=(W/2-Q[ls][0])*ez,oy=(Hh/2-Q[ls][1])*ez;Q.forEach(q=>{q[0]+=ox;q[1]+=oy});
+  if(sel>=0){const n=Math.min(4,Math.floor((now-t0)/380));if(n!==lit){lit=n;setCap()}}
+  c.clearRect(0,0,W,Hh);c.lineCap='round';const nb=sel>=0?N[sel]:[];
+  L.forEach(([i,j])=>{c.strokeStyle=`rgba(10,47,92,${(.3+.35*(Q[i][3]-.8))*(1-.7*ez)})`;c.lineWidth=2;c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke()});
+  nb.forEach((j,k)=>{if(k>=lit)return;const a=Q[sel],b=Q[j];c.save();c.strokeStyle='#ffc21a';c.lineWidth=5.5*zf;c.shadowColor='#ffc21a';c.shadowBlur=16;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.restore();
+   [1,-1].forEach(sg=>{const u=.5+.28*sg*Math.sin(now/240+k);c.fillStyle='#fff';c.strokeStyle='#0a2f5c';c.lineWidth=1.5;c.beginPath();c.arc(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,4.5,0,7);c.fill();c.stroke()})});
+  Q.map((q,i)=>i).sort((a,b)=>Q[a][2]-Q[b][2]).forEach(i=>{const[x,y,z,f]=Q[i],isS=i===sel,k=nb.indexOf(i),on=isS||(k>=0&&k<lit);
+   c.globalAlpha=sel>=0&&!on?1-.72*ez:1;const r=6.5*f*(1+.5*ez)*(isS?1.5:1);
+   if(isS){c.save();c.shadowColor='#ffc21a';c.shadowBlur=26;c.fillStyle='#ffc21a';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();c.strokeStyle='#0a2f5c';c.lineWidth=2.5;c.stroke()}
+   else{c.fillStyle=`hsl(197 78% ${52+z*14}%)`;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(on){c.strokeStyle='#ffc21a';c.lineWidth=3;c.stroke()}}
+   if(on){c.fillStyle='#0a2f5c';c.font=`800 ${r*.95}px Prompt,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('Si',x,y+1)}});
+  c.globalAlpha=1;
+  if(sel>=0){const q=Q[sel],p=(now%1000)/1000;c.strokeStyle=`rgba(255,194,26,${1-p})`;c.lineWidth=2.5;c.beginPath();c.arc(q[0],q[1],20+p*40*zf,0,7);c.stroke()}
+  requestAnimationFrame(draw)})()})();
+
+// ---- MoS2: slab -> exploded S-Mo-S layers
+(function(){let s='<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd6f6"/><stop offset="1" stop-color="#6f9fe0"/></linearGradient></defs>';
+ for(let k=0;k<5;k++){let g=`<g class="L" style="--k:${k}"><path class="th" d="M50 330 L180 375 L310 330 L310 340 L180 385 L50 340Z"/><path class="pl" d="M50 330 L180 285 L310 330 L180 375Z"/><g class="at">`;
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const x=180+(i-j)*22,y=330+(i+j)*11,a=(i+j+4)%2==0;g+=`<circle cx="${x}" cy="${y}" r="${a?5:6.5}" fill="${a?'#ffc21a':'#4fc3e8'}"/>`}
+  s+=g+'</g></g>'}
+ $('#stack').innerHTML=s})();
+
+// ---- MoS2 steps: overview / S-Mo-S / van der Waals / Scotch tape
+(function(){const model=$('#m-mos'),st=$('#stack'),side=$('#side'),card=$('#vcard'),gv=$('#gv'),gl=$('#gl'),bend=$('#bend'),hint=model.closest('.stage').querySelector('.hint');
+ const hints=['แตะเพื่อดูด้านใน','ลากเพื่อเอียง แตะเพื่อสั่นพันธะ','แตะเพื่อดูแรงเมื่อห่างออก','แตะเพื่อลอกอีกครั้ง'],wait=ms=>new Promise(r=>setTimeout(r,ms));
+ document.body.appendChild(card);window.openVdw=()=>card.classList.add('on');let step=0,busy=false,ex=false,run=0;
+ const capEl=document.createElement('p');capEl.className='cap';hint.before(capEl);
+ const cp=()=>{const far=side.classList.contains('far');capEl.textContent=step===0?(ex?'แยกชั้นแล้ว · แต่ละชั้นคือ S–Mo–S':'MoS₂ แบบก้อน · หลายชั้นซ้อนกัน'):step===1?'S–Mo–S · พันธะโควาเลนต์ แข็งแรง':far?'ห่างออก → แรงลดลงเร็วมาก (พลังงาน ∝ 1/r⁶)':'van der Waals · แรงดึงดูดอ่อน ระหว่างชั้น'};
+ const zl=()=>{let b='',e='',a='',k=0,n=0;const Y=165,dx=75;
+  for(let j=0;j<4;j++){const x=67.5+dx*j;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const x2=x+sx*37.5,y2=Y+sy*44;b+=`<line x1="${x}" y1="${Y}" x2="${x2}" y2="${y2}"/>`;const p=k%2?`M${x2} ${y2}L${x} ${Y}`:`M${x} ${Y}L${x2} ${y2}`;e+=`<circle r="4.5" fill="#fff" stroke="#0a2f5c" stroke-width="1.5"><animateMotion dur="1.6s" begin="${(k%4)*.4}s" repeatCount="indefinite" path="${p}"/></circle>`;k++})}
+  for(let i=0;i<5;i++){const x=30+dx*i;[Y-44,Y+44].forEach(y=>{a+=`<g class="za" style="--i:${n++}"><circle cx="${x}" cy="${y}" r="18" fill="#ffc21a" stroke="#0a2f5c" stroke-width="3"/><text x="${x}" y="${y+6}" font-size="16" font-weight="800" fill="#0a2f5c" text-anchor="middle">S</text></g>`})}
+  for(let j=0;j<4;j++){const x=67.5+dx*j;a+=`<g class="za" style="--i:${n++}"><circle cx="${x}" cy="${Y}" r="23" fill="#4fc3e8" stroke="#0a2f5c" stroke-width="3"/><text x="${x}" y="${Y+6}" font-size="17" font-weight="800" fill="#0a2f5c" text-anchor="middle">Mo</text></g>`}
+  return `<g id="lz"><g class="bd">${b}</g>${a}${e}</g>`};
+ const lay=(y,id)=>{let b='',a='';for(let i=0;i<6;i++){const x=36+i*48+24;b+=`<line x1="${x}" y1="${y}" x2="${x-24}" y2="${y-20}"/><line x1="${x}" y1="${y}" x2="${x+24}" y2="${y-20}"/><line x1="${x}" y1="${y}" x2="${x-24}" y2="${y+20}"/><line x1="${x}" y1="${y}" x2="${x+24}" y2="${y+20}"/>`;a+=`<circle cx="${x}" cy="${y}" r="11" fill="#4fc3e8" stroke="#0a2f5c" stroke-width="2"/><text x="${x}" y="${y+4}" font-size="10" font-weight="700" fill="#0a2f5c" text-anchor="middle">Mo</text>`}
+  for(let i=0;i<7;i++){const x=36+i*48;[y-20,y+20].forEach(yy=>a+=`<circle cx="${x}" cy="${yy}" r="9" fill="#ffc21a" stroke="#0a2f5c" stroke-width="2"/><text x="${x}" y="${yy+3.5}" font-size="10" font-weight="700" fill="#0a2f5c" text-anchor="middle">S</text>`)}
+  return `<g id="${id}"><g class="bd">${b}</g>${a}</g>`};
+ let w='';for(let i=0;i<7;i++){const x=36+i*48;w+=`<path class="vw" d="M${x} 136 q9 9 0 18 t0 18 t0 18 t0 18 t0 18"/>`}
+ let d='';for(let i=0;i<7;i++){const x=36+i*48;d+=`<text class="f1" x="${x-4}" y="146" font-size="14" font-weight="800" fill="#d6453d">−</text><text class="f2" x="${x-5}" y="228" font-size="14" font-weight="800" fill="#2f7fd1">+</text>`}
+ side.innerHTML=zl()+lay(75,'lA')+lay(255,'lB')+w+`<g class="dpg">${d}</g><circle id="rip" r="20" fill="none" stroke="#ffc21a" stroke-width="5"/>`;
+ function reset(){run++;st.querySelectorAll('.L').forEach(l=>l.classList.remove('gone'));st.classList.remove('x','bend');ex=false;card.classList.remove('on');side.classList.remove('slide','pulse','far');busy=false;gv.textContent='1.2';gl.textContent='Bulk · Indirect'}
+ async function peel(){reset();const me=run;busy=true;const Ls=[...st.querySelectorAll('.L')].reverse();
+  for(let i=0;i<4;i++){const t=$('#tape');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');await wait(reduce?50:750);if(me!==run)return;Ls[i].classList.add('gone')}
+  tween(gv,1.2,1.8);gl.textContent='1 ชั้น · Direct';busy=false}
+ function set(n){step=n;model.dataset.step=n;document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));hint.textContent=hints[n];bend.style.visibility=n?'hidden':'visible';reset();if(n===3)peel();cp()}
+ document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+ const tap=e=>{if(step===0){ex=!ex;st.classList.toggle('x',ex);tween(gv,ex?1.2:1.8,ex?1.8:1.2);gl.textContent=ex?'1 ชั้น · Direct':'Bulk · Indirect';hint.textContent=ex?'แตะเพื่อกลับ':hints[0]}
+  else if(step===1){side.classList.remove('pulse');void side.getBoundingClientRect();side.classList.add('pulse');side.classList.add('hot');setTimeout(()=>side.classList.remove('hot'),1400);
+   const r=side.getBoundingClientRect(),has=e&&e.clientX!=null,x=has?(e.clientX-r.left)/r.width*360:180,y=has?(e.clientY-r.top)/r.height*330:165,p=$('#rip');p.setAttribute('cx',x);p.setAttribute('cy',y);p.classList.remove('go');void p.getBoundingClientRect();p.classList.add('go')}
+  else if(step===2){if(!side.classList.contains('far'))side.classList.add('far');else if(!card.classList.contains('on'))card.classList.add('on');else{card.classList.remove('on');side.classList.remove('far')}}
+  else if(!busy)peel();cp()};
+ model.addEventListener('click',tap);model.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+ card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x')){card.classList.remove('on');side.classList.remove('slide','far');cp()}});
+ const img=$('#vph'),sil=$('#vsil'),fi=$('#vfile'),pt=$('#vpt');
+ const show=u=>{img.src=u;img.hidden=false;sil.style.display='none';pt.textContent='เปลี่ยนรูป'};
+ try{const u=localStorage.getItem('vdwPhoto');if(u)show(u)}catch(e){}
+ fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,480/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);show(u);try{localStorage.setItem('vdwPhoto',u)}catch(e){}};im.src=r.result};r.readAsDataURL(f)};
+ bend.onclick=()=>st.classList.toggle('bend');model.dataset.step=0;cp();
+ model.addEventListener('pointermove',e=>{if(step!==1)return;const r=model.getBoundingClientRect();side.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*30+'deg');side.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*30+'deg')});
+ model.addEventListener('pointerleave',()=>{side.style.setProperty('--rx','0deg');side.style.setProperty('--ry','0deg')})})();
+
+// ---- Quantum dots: glowing dot -> cutaway with atoms, electron, energy levels
+(function(){const at=$('#qatoms');let a='';for(let x=0;x<=300;x+=15)for(let y=0;y<=300;y+=15)a+=`<circle cx="${x+((y/15)%2?7:0)}" cy="${y}" r="2.3"/>`;at.innerHTML=a;
+ const vi=$('#vials');
+ function set(s){const k=(s-2)/4,h=220-k*212,r=48+s*16;$('#qd').style.setProperty('--h',h);
+  ['#ccr','#qb'].forEach(q=>$(q).setAttribute('r',r));$('#eo').setAttribute('r',r*.62);$('#ee').setAttribute('cy',150-r*.62);
+  
+  $('#eg').style.animationDuration=(.8+s*.4)+'s';$('#wl').textContent=Math.round(450+k*200);$('#sz').textContent=s+' nm';
+  vi.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
+ [2,3,4,5,6].forEach(s=>{const h=220-(s-2)/4*212,b=document.createElement('button');b.dataset.s=s;b.setAttribute('aria-label','ขนาด '+s+' nm');
+  b.innerHTML=`<small>${s} nm</small><i style="background:hsl(${h} 95% 55%);box-shadow:0 0 22px 4px hsl(${h} 95% 55%/.7)"></i>`;b.onclick=()=>set(s);vi.appendChild(b)});
+ set(2)})();
+toggle($('#m-qd'),'x',on=>$('#qs').classList.toggle('x',on));
+
+// molecule background + bubble taps
+(function(){const P=[[4,12],[14,30],[3,55],[10,82],[26,92],[48,4],[70,8],[88,14],[96,38],[90,64],[97,88],[74,95],[56,90]],m=$('#mol');let l='',s='';
+ P.forEach((p,i)=>{if(i)l+=`<line x1="${P[i-1][0]}%" y1="${P[i-1][1]}%" x2="${p[0]}%" y2="${p[1]}%"/>`;s+=`<i class="sp" style="left:${p[0]}%;top:${p[1]}%;--d:${i*.7}s;--z:${2+(i%3)*1.2}rem"></i>`});
+ m.innerHTML=`<svg width="100%" height="100%">${l}</svg>`+s})();
+// ---- Direct / Indirect band gap explainer (shared by Si, MoS2, QDs)
+(function(){const card=$('#bgcard'),cb=$('#cb'),el=$('#el'),ph=$('#ph'),pn=$('#pn'),ho=$('#ho'),T=$('#bgt'),Pp=$('#bgp'),Pm=$('#bgm'),st=$('#bgst');document.body.appendChild(card);
+ let mode='dir',raf=0,last='';
+ const txt={dir:['Direct band gap','จุดต่ำสุดของ conduction band อยู่ตรงกับจุดสูงสุดของ valence band (k เท่ากัน) อิเล็กตรอนตกลงมารวมกับโฮลได้ตรง ๆ จึงปล่อยแสงได้ง่าย เหมาะทำ LED และเลเซอร์'],ind:['Indirect band gap','สองจุดอยู่คนละ k อิเล็กตรอนต้องแลกเปลี่ยนโมเมนตัมเพิ่ม (ผ่าน phonon) พลังงานส่วนใหญ่กลายเป็นความร้อน จึงปล่อยแสงได้น้อย']};
+ const who={si:'Si → Indirect · ไม่เหมาะทำอุปกรณ์เปล่งแสง',mos2:'MoS₂ → แบบก้อนเป็น Indirect · 1 ชั้นเปลี่ยนเป็น Direct',qd:'Quantum dots → Direct · ปล่อยแสงได้ดี สีขึ้นกับขนาด'};
+ function setMode(m){mode=m;cb.setAttribute('d',m==='dir'?'M70 5 Q160 115 250 5':'M130 5 Q220 115 310 5');T.textContent=txt[m][0];Pp.textContent=txt[m][1];card.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+ function frame(t){const p=(t%3400)/3400,S=mode==='dir'?160:220,g=Math.min(1,Math.max(0,(p-.25)/.35)),e=g*g*(3-2*g),alive=p<.6?1:p<.85?0:(p-.85)/.15,rec=p>=.6&&p<.9;
+  el.setAttribute('cx',S+(160-S)*e);el.setAttribute('cy',60+80*e);el.style.opacity=alive;ho.style.opacity=alive;
+  ph.style.opacity=rec?(mode==='dir'?1:.12):0;pn.style.opacity=mode==='ind'&&p>.25&&p<.7?1:0;
+  const m=rec?(mode==='dir'?'อิเล็กตรอนรวมกับโฮล → ปล่อยแสง':'ส่วนใหญ่กลายเป็นความร้อน · แสงน้อยมาก'):p>.25&&p<.6?(mode==='dir'?'ตกลงตรง ๆ (k เท่าเดิม)':'ต้องเปลี่ยน k ด้วยความช่วยเหลือของ phonon'):'';
+  if(m!==last){st.textContent=m;last=m}raf=requestAnimationFrame(frame)}
+ const open=(k,m)=>{Pm.textContent=who[k];setMode(m);card.classList.add('on');cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)};
+ window.openBg=open;const close=()=>{card.classList.remove('on');cancelAnimationFrame(raf)};
+ card.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))close()});
+ document.querySelectorAll('.bgk').forEach(b=>b.addEventListener('click',()=>open(b.closest('section').id,b.id==='gl'?(b.textContent.includes('Direct')?'dir':'ind'):b.dataset.bg)))})();
+// ---- glossary popups with pictures
+(function(){const Y='#ffc21a',C='#4fc3e8',N='#0a2f5c';
+ const a=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${N}" stroke-width="1.5"/>`;
+ const ln=(x1,y1,x2,y2,w=2.5,c=N)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const tx=(x,y,t,s=10,an='middle',f=N)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${an}" fill="${f}">${t}</text>`;
+ const rc=(x,y,w,h,f,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${N}" stroke-width="2"/>`;
+ const pl=(cx,y,w,f)=>`<path d="M${cx-w} ${y}L${cx} ${y-w*.3}L${cx+w} ${y}L${cx} ${y+w*.3}Z" fill="${f}" stroke="${N}" stroke-width="1.5"/>`;
+ let dia='';{const P=(x,y,z)=>[30+60*x+16*z,105-60*y-16*z];
+  [[0,0,0,1,0,0],[1,0,0,1,1,0],[0,1,0,1,1,0],[0,0,0,0,1,0],[0,0,1,1,0,1],[1,0,1,1,1,1],[0,1,1,1,1,1],[0,0,1,0,1,1],[0,0,0,0,0,1],[1,0,0,1,0,1],[0,1,0,0,1,1],[1,1,0,1,1,1]].forEach(e=>{const p=P(e[0],e[1],e[2]),q=P(e[3],e[4],e[5]);dia+=ln(p[0],p[1],q[0],q[1],1.5,'#8aa0bf')});
+  [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1],[.5,.5,0],[.5,.5,1],[0,.5,.5],[1,.5,.5],[.5,0,.5],[.5,1,.5]].forEach(p=>{const q=P(...p);dia+=a(q[0],q[1],5,C)});
+  [[.25,.25,.25],[.75,.75,.25],[.75,.25,.75],[.25,.75,.75]].forEach(p=>{const q=P(...p);dia+=a(q[0],q[1],5,Y)});
+  const n=[[150,30],[212,34],[152,100],[210,96]];n.forEach(p=>dia+=ln(180,62,p[0],p[1],3));n.forEach(p=>dia+=a(p[0],p[1],8,C));dia+=a(180,62,11,Y)+tx(180,65,'Si',9)+tx(180,124,'1 อะตอม = 4 พันธะ',10)}
+ let cf=rc(20,12,90,100,'none',4)+rc(130,32,90,80,'none',4);for(let i=0;i<12;i++)cf+=ln(32,20+i*8,100,20+i*8,1.5,'#8aa0bf');[48,72,96].forEach(y=>cf+=ln(145,y,205,y,3,Y));cf+=tx(65,125,'ก้อนใหญ่: ต่อเนื่อง',8.5)+tx(175,64,'gap กว้าง',8.5)+tx(175,125,'QD: ไม่ต่อเนื่อง',8.5);
+ let sw='';[[65,36],[115,36],[165,36]].forEach(()=>0);[65,115,165].forEach(x=>{[40,90,140,190].forEach(()=>0);sw+=ln(x,66,x-25,36)+ln(x,66,x+25,36)+ln(x,66,x-25,96)+ln(x,66,x+25,96)});[40,90,140,190].forEach(x=>{sw+=a(x,36,9,Y)+tx(x,39,'S',9)+a(x,96,9,Y)+tx(x,99,'S',9)});[65,115,165].forEach(x=>sw+=a(x,66,11,C)+tx(x,69,'Mo',8.5));sw+=tx(115,124,'1 ชั้น = 3 ชั้นอะตอม',10);
+ let col='';[[100,38],[112,60],[126,48],[138,76],[104,86],[122,98],[134,108],[96,64],[142,52],[116,80],[128,66]].forEach(([x,y],i)=>col+=a(x,y,3.5,i%2?C:Y));
+ const G={
+ diamond:['Diamond cubic',dia,'โครงสร้างผลึกแบบเดียวกับเพชร ซ้ายคือเซลล์หน่วย (ลูกบาศก์) ขวาคือการต่อพันธะ อะตอมสีเหลืองตรงกลางเชื่อมกับเพื่อนบ้าน 4 อะตอม'],
+ covalent:['พันธะโควาเลนต์ (Covalent bond)',`<circle cx="90" cy="62" r="34" fill="#4fc3e888" stroke="${N}" stroke-width="2"/><circle cx="150" cy="62" r="34" fill="#4fc3e888" stroke="${N}" stroke-width="2"/>`+a(120,52,5,'#fff')+a(120,72,5,'#fff')+tx(72,66,'Si',12)+tx(168,66,'Si',12)+tx(120,118,'อิเล็กตรอนคู่ใช้ร่วมกัน',10),'อะตอมสองตัวใช้อิเล็กตรอนร่วมกันเป็นคู่ ทำให้ยึดกันแน่น Si แต่ละอะตอมมีพันธะแบบนี้ 4 พันธะ ส่วนใน MoS₂ พันธะแบบนี้ยึด S–Mo–S ภายในชั้น'],
+ bandgap:['Band gap',rc(50,14,130,28,'#bcd6f6')+rc(50,88,130,28,'#f6d98a')+tx(115,32,'Conduction band',10)+tx(115,106,'Valence band',10)+ln(30,44,30,86,2)+`<polygon points="25,50 35,50 30,42" fill="${N}"/><polygon points="25,80 35,80 30,88" fill="${N}"/>`+tx(18,68,'Eg',11)+ln(205,98,205,38,3,'#2f7fd1')+`<polygon points="199,44 211,44 205,32" fill="#2f7fd1"/>`+a(205,104,6,'#2f7fd1')+tx(205,126,'อิเล็กตรอนกระโดดขึ้น',8.5),'ช่องว่างพลังงานระหว่างแถบวาเลนซ์กับแถบนำไฟฟ้า อิเล็กตรอนต้องได้รับพลังงานอย่างน้อยเท่านี้จึงกระโดดขึ้นไปนำไฟฟ้า ยิ่งกว้างยิ่งต้องใช้พลังงานมาก'],
+ ev:['อิเล็กตรอนโวลต์ (eV)','<defs><linearGradient id="rb"><stop offset="0" stop-color="#ff3b30"/><stop offset=".25" stop-color="#ff9f0a"/><stop offset=".45" stop-color="#ffd60a"/><stop offset=".65" stop-color="#34c759"/><stop offset=".85" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs>'+rc(20,50,200,26,'#eef2f8',2)+`<rect x="114" y="50" width="83" height="26" fill="url(#rb)" stroke="${N}" stroke-width="2"/>`+[0,1,2,3].map(v=>ln(20+v*57,76,20+v*57,82,1.5)+tx(20+v*57,93,v+' eV',8.5)).join('')+ln(83,34,83,50,2,'#d6453d')+tx(79,32,'Si 1.1',9,'end','#d6453d')+ln(123,34,123,50,2,'#d6453d')+tx(127,32,'MoS₂ 1 ชั้น 1.8',9,'start','#d6453d')+tx(155,112,'แสงที่มองเห็น',9),'1 eV คือพลังงานที่อิเล็กตรอน 1 ตัวได้รับเมื่อผ่านความต่างศักย์ 1 โวลต์ ใช้วัด band gap แถบสีรุ้งคือช่วงแสงที่ตามองเห็น (ราว 1.65–3.1 eV) Si ต่ำกว่านั้นจึงอยู่ในย่านอินฟราเรด'],
+ wafer:['เวเฟอร์ (Wafer)',`<clipPath id="wc"><circle cx="75" cy="62" r="52"/></clipPath><circle cx="75" cy="62" r="52" fill="#c9d8f0" stroke="${N}" stroke-width="3"/><g clip-path="url(#wc)" stroke="${N}" stroke-opacity=".5">`+[...Array(9)].map((_,i)=>`<line x1="${23+i*13}" y1="10" x2="${23+i*13}" y2="114"/><line x1="23" y1="${10+i*13}" x2="127" y2="${10+i*13}"/>`).join('')+'</g>'+ln(128,40,175,36,1.5,'#8aa0bf')+ln(128,64,175,92,1.5,'#8aa0bf')+rc(175,36,50,56,'#f2d27a',4)+ln(185,50,215,50,2)+ln(185,64,215,64,2)+ln(185,78,215,78,2)+tx(200,106,'ชิป 1 ตัว',9)+tx(75,124,'เวเฟอร์',9),'แผ่นผลึกซิลิคอนบางกลม ใช้เป็นฐานผลิตชิป บนเวเฟอร์ 1 แผ่นมีชิปหลายร้อยถึงหลายพันตัว (ช่องสี่เหลี่ยมคือชิปแต่ละตัว)'],
+ cmos:['CMOS',ln(90,10,90,118,2.5)+tx(40,16,'Vdd',9)+rc(60,24,60,26,'#bcd6f6')+tx(90,41,'PMOS',10)+rc(60,78,60,26,'#f6d98a')+tx(90,95,'NMOS',10)+a(90,64,4,N)+ln(90,64,140,64,2.5)+tx(158,67,'OUT',9)+tx(40,118,'GND',9)+tx(190,24,'IN=0: PMOS เปิด',8.5)+tx(190,36,'OUT=1',8.5)+tx(190,100,'IN=1: NMOS เปิด',8.5)+tx(190,112,'OUT=0',8.5),'วงจรที่ใช้ทรานซิสเตอร์ 2 ชนิดคู่กัน (PMOS และ NMOS) เปิดสลับกันทีละตัว จึงแทบไม่กินไฟตอนไม่สลับสถานะ เป็นมาตรฐานของชิปปัจจุบัน'],
+ sandwich:['ชั้น S–Mo–S',sw,'หนึ่งชั้นของ MoS₂ คือแซนด์วิช 3 ชั้นอะตอม กำมะถัน (S) ด้านบน โมลิบดีนัม (Mo) ตรงกลาง และกำมะถัน (S) ด้านล่าง ยึดกันด้วยพันธะโควาเลนต์แข็งแรง'],
+ scotch:['Scotch tape technique',pl(100,104,60,'#9db8e0')+pl(100,94,60,'#8aa9d6')+pl(100,84,60,'#9db8e0')+`<path d="M62 30L100 18L150 30L112 42Z" fill="#ffe08a" fill-opacity=".85" stroke="#e6a700" stroke-width="2"/>`+pl(100,46,60,'#6f9fe0')+ln(190,70,190,24,3,'#d6453d')+`<polygon points="184,30 196,30 190,18" fill="#d6453d"/>`+tx(190,86,'ดึงขึ้น',9)+tx(100,124,'ลอกทีละชั้นด้วยเทป',9),'ใช้เทปกาวแปะแล้วดึงลอกชั้นบางออกจากผลึกก้อน ทำซ้ำจนเหลือชั้นเดียว (micromechanical cleavage) วิธีที่ Geim และ Novoselov ใช้แยกกราฟีนในปี 2004 ใช้ได้เพราะแรงระหว่างชั้นอ่อน'],
+ bulk:['Bulk และ Monolayer',[104,92,80,68].map((y,i)=>pl(65,y,42,i%2?'#8aa9d6':'#9db8e0')).join('')+tx(65,116,'Bulk',10)+tx(65,128,'1.2 eV · Indirect',8.5)+pl(170,86,42,'#6f9fe0')+tx(170,116,'1 ชั้น',10)+tx(170,128,'1.8 eV · Direct',8.5),'Bulk คือแบบก้อนหลายชั้น (band gap ≈ 1.2 eV, indirect) ส่วน monolayer คือชั้นเดียว (≈ 1.8 eV, direct) จึงเปล่งแสงได้ดีกว่า'],
+ colloid:['สารละลายคอลลอยด์ (Colloid)',`<rect x="80" y="12" width="80" height="106" rx="14" fill="#f4f9ff" stroke="${N}" stroke-width="3"/><rect x="83" y="34" width="74" height="81" rx="12" fill="#cfe3fb"/>`+col+tx(120,128,'อนุภาคลอยกระจายในของเหลว',8.5),'อนุภาคขนาดเล็กมากลอยกระจายอยู่ในของเหลวโดยไม่ตกตะกอน QDs ที่เตรียมในสารละลายจึงเป็นขวดใสที่เรืองแสงเหมือนในสไลด์'],
+ exciton:['Exciton',`<circle cx="120" cy="60" r="46" fill="none" stroke="#8aa0bf" stroke-width="2" stroke-dasharray="5 5"/>`+ln(150,48,100,76,2,'#e6a700')+a(150,48,9,'#2f7fd1')+tx(150,52,'−',12,'middle','#fff')+`<circle cx="100" cy="76" r="9" fill="#fff" stroke="#d6453d" stroke-width="2.5"/>`+tx(100,80,'+',12,'middle','#d6453d')+tx(120,124,'คู่อิเล็กตรอน–โฮลที่ดึงดูดกัน',9),'คู่อิเล็กตรอน–โฮลที่ดึงดูดกันอยู่ มีขนาดประมาณหลาย nm เมื่อ QD เล็กใกล้เคียงขนาดนี้ อิเล็กตรอนจะถูกกักจนระดับพลังงานเปลี่ยน (quantum confinement)'],
+ confine:['ระดับพลังงานไม่ต่อเนื่อง (Quantum confinement)',cf,'ก้อนใหญ่มีระดับพลังงานถี่จนเป็นแถบต่อเนื่อง แต่อนุภาคเล็กมากกักอิเล็กตรอนไว้ ระดับพลังงานจึงแยกเป็นขั้น ๆ ห่างกัน ทำให้ band gap กว้างขึ้นเมื่ออนุภาคเล็กลง']};
+ const card=$('#tcard');document.body.appendChild(card);
+ card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.classList.remove('on')});
+ document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.t,sec=b.closest('section').id;
+  if(k==='indirect'||k==='direct')return window.openBg(sec,k==='indirect'?'ind':'dir');if(k==='vdw')return window.openVdw();
+  const g=G[k];$('#ttl').textContent=g[0];$('#tsv').innerHTML=g[1];$('#ttx').textContent=g[2];card.classList.add('on')}))})();
+// pager: one slide at a time
+const secs=[...document.querySelectorAll('section')];let cur=-1;
+const dots=document.createElement('div');dots.className='pg';
+dots.innerHTML='<button class="pb" id="pprev" aria-label="หน้าก่อนหน้า">‹</button>'+secs.map((_,i)=>`<i data-i="${i}"></i>`).join('')+'<button class="pb" id="pnext" aria-label="หน้าถัดไป">›</button>';document.body.appendChild(dots);
+function show(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs.forEach((s,j)=>{s.classList.toggle('cur',j===i);s.classList.toggle('prev',j<i)});cur=i;
+ dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===i));$('#pprev').style.visibility=i?'visible':'hidden';$('#pnext').style.visibility=i<secs.length-1?'visible':'hidden';
+ secs[i].scrollTop=0;secs[i].querySelectorAll('[data-to]').forEach(el=>tween(el,0,+el.dataset.to,+(el.dataset.d||0)))}
+$('#pprev').onclick=()=>show(cur-1);$('#pnext').onclick=()=>show(cur+1);
+dots.querySelectorAll('i').forEach(d=>d.onclick=()=>show(+d.dataset.i));
+addEventListener('keydown',e=>{if(e.target.closest('button,[role=button],input'))return;
+ if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}});
+let sx=0,sy=0,ok=false;
+addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!e.target.closest('canvas,input,.card,.vials')},{passive:true});
+addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)show(cur+(dx<0?1:-1))},{passive:true});
+let wl=0;addEventListener('wheel',e=>{if(e.target.closest('.card'))return;const n=Date.now();if(n-wl<700||Math.abs(e.deltaY)<30)return;wl=n;show(cur+(e.deltaY>0?1:-1))},{passive:true});
+show(0);
+</script>
+</body>
+</html>
